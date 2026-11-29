@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About the models and credits</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top"><div class="wrap top-row"><span class="brand">Object detection lab</span></div></header>
+  <main class="wrap">
+    <section class="hero"><h1>About the models and credits</h1></section>
+
+    <section class="panel doc">
+      <h2>Project information</h2>
+      <p><strong>Course:</strong> CPE Professional Course 3</p>
+      <p><strong>Section:</strong> DCPET 3-3</p>
+      <p><strong>Student:</strong> Justine Gonabo</p>
+    </section>
+
+    <section class="panel doc">
+      <h2>The three detectors</h2>
+      <p>Each detector is a separate YOLO11n model exported to ONNX. Detection runs in your browser, so the photo never leaves your device. The bat and volleyball models use 320 × 320 pixel input. The eraser model was retrained at 640 × 640 so small and detailed erasers are easier to see.</p>
+      <table>
+        <thead><tr><th>Detector</th><th>Input size</th><th>mAP50</th><th>Recall</th><th>Precision</th></tr></thead>
+        <tbody>
+          <tr><td>Baseball bat</td><td>320</td><td>0.593</td><td>0.557</td><td>0.769</td></tr>
+          <tr><td>Volleyball</td><td>320</td><td>0.871</td><td>0.797</td><td>0.994</td></tr>
+          <tr><td>Eraser</td><td>640</td><td>0.827</td><td>0.725</td><td>0.835</td></tr>
+        </tbody>
+      </table>
+      <p>Scores are measured on each model's validation images. Known limit: the eraser detector works best with one eraser in the photo. When several erasers sit together it may draw one box around the group.</p>
+    </section>
+
+    <section class="panel doc">
+      <h2>Datasets</h2>
+      <ul>
+        <li>Eraser: <a href="https://universe.roboflow.com/iotlabproj/eraser-kmx6i">Eraser dataset by iotlabproj</a>, Roboflow Universe, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Re-exported through Roboflow for training.</li>
+        <li>Baseball bat: NO CREDITS.</li>
+        <li>Volleyball: NO CREDITS.</li>
+      </ul>
+    </section>
+
+    <section class="panel doc">
+      <h2>Software</h2>
+      <ul>
+        <li>Models trained with <a href="https://github.com/ultralytics/ultralytics">Ultralytics YOLO11</a> (AGPL-3.0) in Google Colab.</li>
+        <li>Browser inference with <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a> 1.22.0 (MIT license), stored in <code>/vendor/</code>.</li>
+        <li>Datasets prepared with <a href="https://roboflow.com">Roboflow</a>.</li>
+        <li>Served locally with Node.js.</li>
+      </ul>
+      <p><a href="/">Back to the detector</a></p>
+    </section>
+  </main>
+</body>
+</html>

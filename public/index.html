@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17335a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%233f7df0'/%3E%3Cpath d='M10 50h80M50 6c-22 24-22 64 0 88M50 6c22 24 22 64 0 88' stroke='white' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+  <title>Bat, ball and eraser detector</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/vendor/ort.wasm.min.js"></script>
+  <script defer src="/detector.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <span class="brand">Object detection lab</span>
+      <span class="lines" aria-hidden="true"><i class="bat"></i><i class="ball"></i><i class="eraser"></i></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="chips" aria-hidden="true"><span class="chip bat">Baseball bat</span><span class="chip ball">Volleyball</span><span class="chip eraser">Eraser</span></div>
+      <h1>Find the bat, the ball and the eraser</h1>
+      <p class="intro">Upload a photo. Three separately trained YOLO11 models look for a baseball bat, a volleyball and an eraser, then show where each one is and how sure the model is.</p>
+    </section>
+
+    <div class="bench">
+      <section class="panel tools" aria-label="Detector and photo controls">
+        <p class="label" id="tabs-label">Detector</p>
+        <div id="tabs" class="tabs" role="group" aria-labelledby="tabs-label"></div>
+        <select id="detector" class="sr" aria-label="Detector" disabled></select>
+
+        <label class="label" for="photo">Your photo</label>
+        <input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
+        <p class="small" id="file-name">JPG, PNG or WebP. You can also drop a photo on the preview.</p>
+
+        <div id="sample-block" hidden>
+          <p class="label">Try a sample</p>
+          <div id="samples" class="samples"></div>
+        </div>
+
+        <label for="confidence" class="label threshold">Confidence threshold <output id="threshold">25%</output></label>
+        <input type="range" id="confidence" min="5" max="95" step="5" value="25">
+        <p class="small">Lower values show more boxes and more mistakes. Higher values show fewer, surer boxes.</p>
+
+        <button id="detect" class="primary" disabled>Detect objects</button>
+        <button id="save" class="secondary" disabled>Save result image</button>
+        <p class="status" id="status" role="status" aria-live="polite">Loading detectors…</p>
+      </section>
+
+      <section class="panel viewer" aria-label="Preview and detections">
+        <div class="preview" id="preview">
+          <p id="empty"><span class="ico" aria-hidden="true">📷</span><b>Drop a photo here</b>or click to choose one</p>
+          <canvas id="result" hidden aria-label="Photo with detection boxes"></canvas>
+        </div>
+        <div class="results">
+          <div class="result-heading"><h2>Detections</h2><span id="count">0 objects</span></div>
+          <ul id="list"></ul>
+          <p class="hint" id="hint" hidden></p>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <span>Photos are processed in this browser and are not uploaded.</span>
+      <a href="/credits.html">About the models and credits</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "baseball-bat",
+    "title": "Baseball bat",
+    "file": "/models/baseball-bat.onnx",
+    "size": 320,
+    "labels": ["baseball bat"],
+    "conf": 25
+  },
+  {
+    "id": "volleyball",
+    "title": "Volleyball",
+    "file": "/models/volleyball.onnx",
+    "size": 320,
+    "labels": ["volleyball"],
+    "conf": 25
+  },
+  {
+    "id": "eraser",
+    "title": "Eraser",
+    "file": "/models/eraser.onnx",
+    "size": 640,
+    "labels": ["eraser"],
+    "conf": 15
+  }
+]

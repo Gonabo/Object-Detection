@@ -1,0 +1,8 @@
+{
+  "name": "bat-ball-eraser-detector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser object detector for a baseball bat, a volleyball and an eraser. Three YOLO11 models exported to ONNX and served by Node.js.",
+  "scripts": { "start": "node server-local.js" },
+  "engines": { "node": "24.x" }
+}
