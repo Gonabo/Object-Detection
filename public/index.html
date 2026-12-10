@@ -23,37 +23,50 @@
     <section class="hero">
       <div class="chips" aria-hidden="true"><span class="chip bat">Baseball bat</span><span class="chip ball">Volleyball</span><span class="chip eraser">Eraser</span></div>
       <h1>Find the bat, the ball and the eraser</h1>
-      <p class="intro">Upload a photo. Three separately trained YOLO11 models look for a baseball bat, a volleyball and an eraser, then show where each one is and how sure the model is.</p>
+      <p class="intro">Turn on your camera. Three separately trained YOLO11 models look for a baseball bat, a volleyball and an eraser in the live video, and draw a box and a confidence score on each one they find.</p>
     </section>
 
     <div class="bench">
-      <section class="panel tools" aria-label="Detector and photo controls">
+      <section class="panel tools" aria-label="Detector and camera controls">
         <p class="label" id="tabs-label">Detector</p>
         <div id="tabs" class="tabs" role="group" aria-labelledby="tabs-label"></div>
         <select id="detector" class="sr" aria-label="Detector" disabled></select>
 
-        <label class="label" for="photo">Your photo</label>
-        <input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
-        <p class="small" id="file-name">JPG, PNG or WebP. You can also drop a photo on the preview.</p>
-
-        <div id="sample-block" hidden>
-          <p class="label">Try a sample</p>
-          <div id="samples" class="samples"></div>
+        <p class="label">Live camera</p>
+        <div class="cam-buttons">
+          <button id="start" class="primary" disabled>Start camera</button>
+          <button id="stop" class="stop" hidden>Stop camera</button>
+          <button id="switch" class="secondary" hidden>Switch camera</button>
         </div>
+        <p class="small">The video is processed in this browser and is never uploaded.</p>
 
         <label for="confidence" class="label threshold">Confidence threshold <output id="threshold">25%</output></label>
         <input type="range" id="confidence" min="5" max="95" step="5" value="25">
-        <p class="small">Lower values show more boxes and more mistakes. Higher values show fewer, surer boxes.</p>
+        <p class="small">Lower values show more boxes and more mistakes. Higher values show fewer, surer boxes. In live mode the change applies right away.</p>
 
-        <button id="detect" class="primary" disabled>Detect objects</button>
-        <button id="save" class="secondary" disabled>Save result image</button>
+        <button id="save" class="secondary" disabled>Save snapshot</button>
         <p class="status" id="status" role="status" aria-live="polite">Loading detectors…</p>
+
+        <details class="photo-mode" id="photo-mode">
+          <summary>Use a photo instead</summary>
+          <label class="label" for="photo">Your photo</label>
+          <input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
+          <p class="small" id="file-name">JPG, PNG or WebP. You can also drop a photo on the preview.</p>
+
+          <div id="sample-block" hidden>
+            <p class="label">Try a sample</p>
+            <div id="samples" class="samples"></div>
+          </div>
+
+          <button id="detect" class="secondary" disabled>Detect objects in photo</button>
+        </details>
       </section>
 
-      <section class="panel viewer" aria-label="Preview and detections">
+      <section class="panel viewer" aria-label="Camera preview and detections">
         <div class="preview" id="preview">
-          <p id="empty"><span class="ico" aria-hidden="true">📷</span><b>Drop a photo here</b>or click to choose one</p>
-          <canvas id="result" hidden aria-label="Photo with detection boxes"></canvas>
+          <p id="empty"><span class="ico" aria-hidden="true">🎥</span><b>Camera is off</b>Press Start camera, or open “Use a photo instead”</p>
+          <video id="cam" class="sr" playsinline muted></video>
+          <canvas id="result" hidden aria-label="Live camera with detection boxes"></canvas>
         </div>
         <div class="results">
           <div class="result-heading"><h2>Detections</h2><span id="count">0 objects</span></div>
@@ -64,7 +77,7 @@
     </div>
 
     <footer>
-      <span>Photos are processed in this browser and are not uploaded.</span>
+      <span>Camera video and photos are processed in this browser and are not uploaded.</span>
       <a href="/credits.html">About the models and credits</a>
     </footer>
   </main>

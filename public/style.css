@@ -88,6 +88,16 @@ h2{margin:0;font-family:var(--head);font-size:21px;font-weight:650}
 
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin:24px 0 30px;font-size:13px;color:var(--muted)}
 
+/* live camera controls */
+.cam-buttons{display:grid;gap:8px}
+.cam-buttons button[hidden]{display:none}
+.stop{width:100%;padding:13px 10px;border:0;border-radius:12px;background:linear-gradient(135deg,#e5484d,#c4323a);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(229,72,77,.3)}
+.cam-buttons .secondary{margin-top:0}
+.photo-mode{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.photo-mode summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--muted);padding:4px 0 10px}
+.photo-mode[open] summary{color:var(--ink)}
+.photo-mode .secondary{margin-top:4px}
+
 /* credits page */
 .doc{padding:24px;margin-bottom:18px}
 .doc p,.doc li{max-width:75ch}

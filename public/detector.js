@@ -3,7 +3,7 @@
  * Browser inference for YOLO11 detection models exported to ONNX.
  *
  * Pipeline for one photo and one model:
- *   1. letterbox  - fit the photo inside a size x size square, pad with gray
+ *   1. letterbox  - fit the photo or camera frame inside a size x size square, pad with gray
  *   2. tensor     - RGB, values 0..1, layout [1, 3, size, size]
  *   3. run        - ONNX Runtime Web (WebAssembly)
  *   4. decode     - read [x, y, w, h, class scores...] for every candidate
@@ -23,17 +23,30 @@ const Detector = (() => {
     return sessions.get(model.id);
   }
 
+  // One reusable canvas per model size, so a live camera does not create a new
+  // canvas for every frame. (The pixel buffer is new each time: when inference
+  // runs in a worker the buffer is handed over to it and cannot be reused.)
+  const boards = new Map();
+  function board(size) {
+    if (!boards.has(size)) {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = size;
+      boards.set(size, { ctx: canvas.getContext("2d", { willReadFrequently: true }) });
+    }
+    return boards.get(size);
+  }
+
+  // "photo" can be an <img> (photo mode) or a <video> (live camera).
   function letterbox(photo, size) {
-    const w = photo.naturalWidth, h = photo.naturalHeight;
+    const w = photo.videoWidth || photo.naturalWidth;
+    const h = photo.videoHeight || photo.naturalHeight;
     const scale = Math.min(size / w, size / h);
     const drawW = Math.max(1, Math.round(w * scale));
     const drawH = Math.max(1, Math.round(h * scale));
     const padX = Math.floor((size - drawW) / 2);
     const padY = Math.floor((size - drawH) / 2);
 
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = size;
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    const { ctx } = board(size);
     ctx.fillStyle = "rgb(114,114,114)";
     ctx.fillRect(0, 0, size, size);
     ctx.drawImage(photo, padX, padY, drawW, drawH);
@@ -101,6 +114,9 @@ const Detector = (() => {
       const right = clamp((cx + bw / 2 - lb.padX) / scale, lb.w);
       const top = clamp((cy - bh / 2 - lb.padY) / scale, lb.h);
       const bottom = clamp((cy + bh / 2 - lb.padY) / scale, lb.h);
+      // Optional per-model guard (models.json "maxBoxArea"): ignore a box that covers
+      // almost the whole frame, a mistake the eraser model makes on plain backgrounds.
+      if (model.maxBoxArea && (right - left) * (bottom - top) > model.maxBoxArea * lb.w * lb.h) continue;
       if (right > left && bottom > top) {
         found.push({ left, top, right, bottom, cls, score, label: model.labels[cls], model: model.title });
       }
