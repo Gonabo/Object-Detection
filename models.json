@@ -21,7 +21,7 @@
     "file": "/models/eraser.onnx",
     "size": 640,
     "labels": ["eraser"],
-    "conf": 15,
-    "maxBoxArea": 0.85
+    "conf": 40,
+    "maxBoxArea": 0.5
   }
 ]
