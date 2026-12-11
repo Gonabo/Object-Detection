@@ -3,27 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17335a">
+  <meta name="theme-color" content="#eef2f9">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <title>Sports Object Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/style.css">
   <script defer src="/vendor/ort.wasm.min.js"></script>
   <script defer src="/detector.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
-  <header class="top">
+  <header class="site-top">
     <div class="wrap top-row">
       <span class="brand"><img src="/logo.svg" alt="" width="36" height="36">Sports Object Detector</span>
-      <span class="lines" aria-hidden="true"><i class="bat"></i><i class="ball"></i><i class="eraser"></i></span>
+      <a class="toplink" href="/credits.html">About</a>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <div class="chips" aria-hidden="true"><span class="chip bat">Baseball bat</span><span class="chip ball">Volleyball</span><span class="chip eraser">Eraser</span></div>
-      <h1>Find the bat, the ball and the eraser</h1>
-      <p class="intro">Turn on your camera. Three separately trained YOLO11 models look for a baseball bat, a volleyball and an eraser in the live video, and draw a box and a confidence score on each one they find.</p>
+      <div class="hero-copy">
+        <h1>Find the <span class="found bat"><i aria-hidden="true">baseball bat</i>bat</span>, the <span class="found ball"><i aria-hidden="true">volleyball</i>ball</span> and the <span class="found eraser"><i aria-hidden="true">eraser</i>eraser</span></h1>
+        <ol class="steps" aria-label="How it works">
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="13" width="30" height="24" rx="6"/><path d="M35 22l9-5v14l-9-5z"/><circle cx="20" cy="25" r="5"/></svg><b>Start the camera</b><span>Allow access when asked</span></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="7"/><path d="M17 4v5M24 4v5M31 4v5M17 39v5M24 39v5M31 39v5M4 17h5M4 24h5M4 31h5M39 17h5M39 24h5M39 31h5"/><circle cx="24" cy="24" r="5"/></svg><b>Three models scan</b><span>Every frame, in your browser</span></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 17v-8a3 3 0 0 1 3-3h8M31 6h8a3 3 0 0 1 3 3v8M42 31v8a3 3 0 0 1-3 3h-8M17 42H9a3 3 0 0 1-3-3v-8"/><rect x="15" y="17" width="18" height="14" rx="3"/></svg><b>Boxes and scores</b><span>Drawn on what they find</span></li>
+        </ol>
+      </div>
+      <div class="tray" aria-hidden="true">
+        <div class="item bat"><i>baseball bat</i><img src="/icons/bat.svg" alt=""></div>
+        <div class="item ball"><i>volleyball</i><img src="/icons/ball.svg" alt=""></div>
+        <div class="item eraser"><i>eraser</i><img src="/icons/eraser.svg" alt=""></div>
+      </div>
     </section>
 
     <div class="bench">
@@ -38,7 +51,7 @@
           <button id="stop" class="stop" hidden>Stop camera</button>
           <button id="switch" class="secondary" hidden>Switch camera</button>
         </div>
-        <p class="small">The video is processed in this browser and is never uploaded.</p>
+        <p class="small privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Video stays in this browser and is never uploaded.</p>
 
         <label for="confidence" class="label threshold">Confidence threshold <output id="threshold">25%</output></label>
         <input type="range" id="confidence" min="5" max="95" step="5" value="25">
@@ -64,7 +77,7 @@
 
       <section class="panel viewer" aria-label="Camera preview and detections">
         <div class="preview" id="preview">
-          <p id="empty"><span class="ico" aria-hidden="true">🎥</span><b>Camera is off</b>Press Start camera, or open “Use a photo instead”</p>
+          <p id="empty"><span class="ico" aria-hidden="true"><svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24v-8a8 8 0 0 1 8-8h8M60 8h8a8 8 0 0 1 8 8v8M76 60v8a8 8 0 0 1-8 8h-8M24 76h-8a8 8 0 0 1-8-8v-8"/><circle cx="42" cy="42" r="14"/><circle cx="42" cy="42" r="5" fill="currentColor" stroke="none"/></svg></span><b>Camera is off</b>Press Start camera, or open “Use a photo instead”</p>
           <video id="cam" class="sr" playsinline muted></video>
           <canvas id="result" hidden aria-label="Live camera with detection boxes"></canvas>
         </div>
